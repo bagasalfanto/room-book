@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { errorMessage } from "@/lib/api";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -33,10 +33,12 @@ export function ConfirmDialog({
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
+  const confirmed = useRef(false);
 
   function changeOpen(next: boolean) {
     if (busy) return;
     setError(undefined);
+    confirmed.current = false;
     setOpen(next);
   }
 
@@ -45,6 +47,7 @@ export function ConfirmDialog({
     setError(undefined);
     try {
       await onConfirm();
+      confirmed.current = true;
       setOpen(false);
     } catch (e) {
       setError(errorMessage(e));
@@ -56,7 +59,14 @@ export function ConfirmDialog({
   return (
     <AlertDialog open={open} onOpenChange={changeOpen}>
       <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent
+        onCloseAutoFocus={(event) => {
+          // Baris berisi tombol pembuka biasanya hilang setelah berhasil, jadi fokus pindah ke isi halaman.
+          if (!confirmed.current) return;
+          event.preventDefault();
+          document.querySelector("main")?.focus();
+        }}
+      >
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>

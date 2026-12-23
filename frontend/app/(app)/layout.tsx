@@ -12,7 +12,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Navbar />
-      <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+      <main tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8 outline-none">{children}</main>
     </>
   );
 }
