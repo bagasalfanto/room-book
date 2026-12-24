@@ -116,10 +116,10 @@ Kode tidak berubah karena browser hanya mengenal `/api`. Syaratnya, semua back-e
 ### 5.4 Tugas 12: front-end di Vercel
 
 ```
-Browser --HTTPS--> Vercel (Next.js) --rewrite /api/*--> Back-end di Render (gratis)
+Browser --HTTPS--> Vercel (Next.js) --rewrite /api/*--> Vercel (Express, proyek terpisah)
 ```
 
-EC2 harus dihapus di akhir Tugas 11, jadi back-end pindah ke Render dan front-end cukup mengganti `API_URL`.
+EC2 harus dihapus di akhir Tugas 11, jadi back-end pindah ke Vercel dan front-end cukup mengganti `API_URL`. Rencana awalnya Render, tetapi layanan gratisnya meminta verifikasi kartu. Konsekuensinya, data di memori bisa kembali ke data awal kapan saja karena Vercel tidak menjamin satu instance terus hidup.
 
 ### 5.5 Keterbatasan yang diterima
 
@@ -243,6 +243,7 @@ Wireframe ini low-fidelity: ikuti **tata letak dan isinya**, sedangkan warna dan
 | `/admin/pengguna` | 7 | admin | Tabel, pencarian nama/email, tambah/ubah lewat dialog, hapus dengan konfirmasi |
 | `/admin/persetujuan` | 8 | admin | Tabel reservasi pending (termasuk kolom Keperluan), tombol Setujui dan Tolak. Yang sudah lewat waktu mulai diberi keterangan "Lewat waktu" dan hanya bisa ditolak |
 | `/profil` (P1) | - | login | Ubah nama dan kata sandi |
+| `/tim` (Tugas 12) | - | semua | Profil Anggota tim: foto, nama, NIM, dan kontribusi |
 
 **Perilaku umum**
 - Navbar: Ruangan, Reservasi saya, Admin (khusus admin), nama pengguna, dan Keluar.
@@ -373,12 +374,12 @@ Button (utama, sekunder, bahaya), Input + label + pesan error, Select, Badge sta
 
 | Env | Aplikasi | Lokal | EC2 | Tugas 12 |
 |---|---|---|---|---|
-| `PORT` | backend | 4000 | 4000 | otomatis dari Render |
+| `PORT` | backend | 4000 | 4000 | tidak dipakai Vercel |
 | `JWT_SECRET` | backend | nilai dev | acak, dibuat `deploy.sh` | acak |
 | `SEED_PASSWORD` | backend | `roombook-dev` | acak, dibuat `deploy.sh` | acak |
 | `COOKIE_SECURE` | backend | `false` | `false` | `true` |
 | `NODE_ENV` | backend | - | `production` | `production` |
-| `API_URL` | frontend, **saat build** | `http://127.0.0.1:4000` | `http://127.0.0.1:4000` | URL Render |
+| `API_URL` | frontend, **saat build** | `http://127.0.0.1:4000` | `http://127.0.0.1:4000` | URL proyek back-end di Vercel |
 
 - `COOKIE_SECURE` harus `false` di EC2 karena aksesnya HTTP lewat IP. Kalau `true`, browser membuang cookie dan login seolah selalu gagal. Jangan mengaitkannya dengan `NODE_ENV`.
 - Jika `NODE_ENV=production` dan `JWT_SECRET` atau `SEED_PASSWORD` kosong, back-end menolak menyala dengan pesan yang jelas.
@@ -461,17 +462,17 @@ Tugas 11 menyatakan fitur boleh dicicil sampai minggu 13. Kalau waktunya mepet, 
 
 Untuk anggota yang mengerjakan Tugas 12:
 
-1. **Back-end ke Render** (EC2 sudah dihapus). Buat Web Service gratis dari repo ini: Root Directory `backend`, build `npm ci`, start `npm start`, Node 24, dan env sesuai bagian 12. Cek `https://<nama>.onrender.com/api/health`.
+1. **Back-end ke Vercel** (EC2 sudah dihapus). Buat proyek dari repo ini: Root Directory `backend`, preset Express, dan env sesuai bagian 12. Cek `https://<nama>.vercel.app/api/health`.
 2. **Buat halaman `/tim`**, publik tanpa login, dengan link di navbar dan di halaman login. Isinya foto, nama, NIM, dan kontribusi keempat anggota. Data ditulis langsung di file halaman, foto di `frontend/public/tim/`. Pakai komponen dan warna dari bagian 11.
    > Baca PRD.md bagian 9, 11, dan 16. Buat halaman `/tim` berisi profil anggota kelompok. Jangan mengubah halaman lain selain menambah link navigasi.
-3. **Front-end ke Vercel.** Import repo, **Root Directory = `frontend`**, isi env `API_URL` dengan URL Render tanpa `/` di akhir, lalu deploy. Mengganti `API_URL` harus diikuti Redeploy.
+3. **Front-end ke Vercel.** Import repo, **Root Directory = `frontend`**, isi env `API_URL` dengan URL back-end tanpa `/` di akhir, lalu deploy. Mengganti `API_URL` harus diikuti Redeploy.
 4. **Uji** login, cari ruangan, buat reservasi, dan `/tim` dari jendela incognito.
 5. **Bukti:** screenshot tab Deployments, domain, dan halaman yang terbuka. Lampirkan kode dalam `.zip`.
 
 Yang perlu diketahui:
-- Render gratis tertidur setelah 15 menit tanpa request dan butuh sekitar 1 menit untuk bangun. Buka `/api/health` dulu sebelum demo. Saat tertidur, data kembali ke seed.
+- Vercel bisa mematikan atau menggandakan back-end kapan saja, sehingga data kembali ke seed. Buat data contoh sesaat sebelum demo.
 - Repo dimiliki satu akun GitHub. Anggota lain bisa fork repo ini, lalu import hasil fork-nya ke Vercel.
-- Halaman `/tim` tetap tampil walaupun back-end mati, jadi bagian wajib Tugas 12 tidak bergantung pada Render.
+- Halaman `/tim` tetap tampil walaupun back-end mati, jadi bagian wajib Tugas 12 tidak bergantung pada back-end.
 
 ## 17. Perbedaan dari Tugas 9 dan 10
 
