@@ -54,6 +54,11 @@ export default function LoginPage() {
           Daftar di sini
         </Link>
       </p>
+      <p className="mt-2 text-center">
+        <Link href="/tim" className="font-medium text-primary underline underline-offset-4">
+          Tim RoomBook
+        </Link>
+      </p>
       {error && (
         <Alert variant="destructive" className="mt-6">
           <AlertDescription>{error}</AlertDescription>

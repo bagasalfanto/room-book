@@ -34,7 +34,7 @@ export function Navbar() {
         <Link href="/ruangan" className="font-heading text-xl font-bold text-primary">
           RoomBook
         </Link>
-        <nav aria-label="Utama" className="order-last flex w-full gap-1 md:order-none md:w-auto">
+        <nav aria-label="Utama" className="order-last flex w-full flex-wrap gap-1 md:order-none md:w-auto">
           <NavLink href="/ruangan" active={pathname === "/ruangan" || booking}>
             Ruangan
           </NavLink>
@@ -46,6 +46,9 @@ export function Navbar() {
               Admin
             </NavLink>
           )}
+          <NavLink href="/tim" active={false}>
+            Tim
+          </NavLink>
         </nav>
         <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-3">
           <Link
