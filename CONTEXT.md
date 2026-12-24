@@ -17,6 +17,10 @@ Pengunjung yang belum login.
 Pengguna yang membuat sebuah reservasi. Hanya Pemilik yang boleh mengubah atau membatalkannya, termasuk jika ada admin lain.
 _Avoid_: Peminjam, pemesan (kecuali sebagai judul kolom)
 
+**Anggota tim**:
+Mahasiswa yang membuat RoomBook dan ditampilkan di halaman Tim. Bukan Pengguna, dan tidak otomatis punya akun.
+_Avoid_: Profil (itu data akun Pengguna)
+
 ### Ruangan
 
 **Ruangan**:
