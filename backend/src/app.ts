@@ -56,3 +56,6 @@ app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
   }
   res.status(status).json({ error: { code: errorCodes[status] ?? "VALIDATION", message } });
 });
+
+// Vercel memakai file ini sebagai pintu masuk dan mencari default export.
+export default app;
