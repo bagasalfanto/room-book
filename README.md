@@ -4,7 +4,7 @@ Aplikasi web untuk mencari ruangan kampus yang kosong, mengajukan reservasi, dan
 
 Tugas mata kuliah CAK3EAB3 Komputasi Awan dan Terdistribusi, kelas IF-12-06.
 
-**Link demo:** _(diisi setelah deploy)_
+**Link demo:** https://roombook-if1206.vercel.app. Profil anggota ada di [/tim](https://roombook-if1206.vercel.app/tim) dan bisa dibuka tanpa login.
 
 ## Menjalankan di komputer sendiri
 
@@ -38,7 +38,7 @@ Data hanya disimpan di memori back-end, jadi kembali ke data awal setiap kali ba
 | dina@roombook.test | user |
 | budi@roombook.test | user |
 
-Kata sandi lokal untuk ketiganya: `roombook-dev`. Di server, kata sandinya acak (lihat bagian deploy).
+Kata sandi lokal untuk ketiganya: `roombook-dev`. Di server, kata sandinya adalah nilai `SEED_PASSWORD` (lihat bagian deploy).
 
 ## Menjalankan test
 
@@ -60,7 +60,27 @@ docs/       wireframe
 PRD.md      kebutuhan dan keputusan teknis
 ```
 
-## Deploy ke AWS EC2
+## Deploy ke Vercel (Tugas 12)
+
+Front-end dan back-end menjadi dua proyek Vercel dari repo yang sama. Paket Hobby (gratis) cukup.
+
+| Proyek | Root Directory | Preset | Environment variable |
+|---|---|---|---|
+| Back-end | `backend` | Express | `JWT_SECRET` dan `SEED_PASSWORD` (nilai acak), `COOKIE_SECURE` = `true` |
+| Front-end | `frontend` | Next.js | `API_URL` = alamat proyek back-end, tanpa `/` di akhir |
+
+1. Di Vercel, pilih **Add New > Project**, import repo ini, lalu klik **Import single project** di baris `backend`. Isi environment variable sebelum menekan **Deploy**.
+2. Buka `https://<alamat-back-end>/api/health`. Jawabannya harus berisi `"status":"ok"`.
+3. Ulangi untuk `frontend` dengan `API_URL` dari langkah 1.
+
+Setiap push ke `main` men-deploy keduanya. `API_URL` dibaca saat build, jadi kalau nilainya diganti, jalankan **Redeploy**.
+
+Vercel bisa mematikan atau menggandakan back-end kapan saja, sehingga reservasi yang tersimpan di memori bisa kembali ke data awal.
+
+## Deploy ke AWS EC2 (Tugas 11)
+
+Server Tugas 11 sudah dihapus. Langkah ini untuk memasangnya lagi.
+
 
 1. Buat instance **Ubuntu 24.04**. Di Security Group, buka port 22 (hanya dari IP sendiri) dan port 80. Port 3000 dan 4000 tidak perlu dibuka.
 2. Masuk lewat SSH, lalu jalankan:
@@ -84,11 +104,11 @@ Untuk melihat kondisi server (CPU, RAM, disk, status service, waktu respons), ja
 
 Situs di EC2 memakai HTTP tanpa enkripsi, jadi jangan memakai kata sandi asli.
 
-## Kontribusi anggota
+## Kontribusi anggota (Tugas 12)
 
 | Nama | NIM | Kontribusi |
 |---|---|---|
-| _(isi)_ | _(isi)_ | _(isi)_ |
-| _(isi)_ | _(isi)_ | _(isi)_ |
-| _(isi)_ | _(isi)_ | _(isi)_ |
-| _(isi)_ | _(isi)_ | _(isi)_ |
+| Regita Hutri Cahyaningrum | 103112430115 | Desain halaman profil anggota |
+| Nadira Hikmah Fatheena | 103112430075 | Jargon Vercel dan firewall |
+| Shellyn Euriska Putri | 103112430114 | Perbandingan PaaS dan IaaS |
+| Bagas Alfanto | 103112430025 | Deploy aplikasi ke Vercel |
