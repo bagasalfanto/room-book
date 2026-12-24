@@ -12,6 +12,12 @@ export const metadata: Metadata = {
 
 const members = [
   {
+    name: "Bagas Alfanto",
+    nim: "103112430025",
+    photo: "/tim/bagas.jpg",
+    contribution: "Soal 1 dan 2: deploy aplikasi ke Vercel",
+  },
+  {
     name: "Regita Hutri Cahyaningrum",
     nim: "103112430115",
     photo: "/tim/regita.jpg",
@@ -28,12 +34,6 @@ const members = [
     nim: "103112430114",
     photo: "/tim/shellyn.jpg",
     contribution: "Soal 5: perbandingan PaaS dan IaaS",
-  },
-  {
-    name: "Bagas Alfanto",
-    nim: "103112430025",
-    photo: "/tim/bagas.jpg",
-    contribution: "Soal 1 dan 2: deploy aplikasi ke Vercel",
   },
 ];
 
