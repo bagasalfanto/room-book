@@ -67,8 +67,8 @@ export async function api<T = void>(
   const data = await res.json().catch(() => undefined);
   if (res.ok && data !== undefined) return data as T;
 
-  // 401 dari /auth/login berarti kata sandi salah, bukan sesi habis.
-  if (res.status === 401 && path !== "/auth/login" && !["/login", "/register"].includes(location.pathname)) {
+  // 401 dari /auth/login berarti kata sandi salah, bukan sesi habis. Halaman publik tetap terbuka untuk tamu.
+  if (res.status === 401 && path !== "/auth/login" && !["/login", "/register", "/tim"].includes(location.pathname)) {
     location.replace("/login");
   }
   throw new ApiError(res.status, data?.error?.code ?? "UNREACHABLE", data?.error?.message ?? UNREACHABLE);
