@@ -30,6 +30,28 @@ Buka http://localhost:3000. Kalau port 3000 sudah terpakai, jalankan `npm run de
 
 Data hanya disimpan di memori back-end, jadi kembali ke data awal setiap kali back-end dinyalakan ulang.
 
+## Konfigurasi
+
+Nilai yang berbeda di setiap lingkungan dibaca dari environment variable, bukan ditulis di kode. Untuk lokal semuanya punya nilai bawaan, jadi langkah ini boleh dilewati.
+
+| Variabel | Dipakai oleh | Kegunaan | Bawaan lokal | Production |
+|---|---|---|---|---|
+| `PORT` | Back-end | Port API | `4000` | opsional |
+| `JWT_SECRET` | Back-end | Kunci untuk menandatangani token login | nilai khusus lokal | **wajib** |
+| `SEED_PASSWORD` | Back-end | Kata sandi akun demo | `roombook-dev` | **wajib** |
+| `COOKIE_SECURE` | Back-end | `true` jika situs dibuka lewat HTTPS | `false` | sesuai situs |
+| `NODE_ENV` | Back-end | Jika `production`, back-end menolak menyala tanpa dua variabel wajib di atas | kosong | `production` |
+| `API_URL` | Front-end | Alamat back-end tanpa `/` di akhir, dibaca saat build | `http://127.0.0.1:4000` | **wajib** |
+
+Untuk mengganti nilainya di komputer sendiri, salin file contoh lalu ubah isinya:
+
+```
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env.local
+```
+
+File `.env` dan `.env.local` diabaikan Git. Hanya `.env.example`, yang tidak berisi rahasia asli, yang ikut ke repo.
+
 ## Akun demo
 
 | Email | Role |
