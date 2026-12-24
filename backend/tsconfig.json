@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "esnext",
     "module": "nodenext",
+    "typeRoots": ["./node_modules/@types"],
     "types": ["node"],
     "strict": true,
     "noEmit": true,
